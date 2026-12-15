@@ -90,8 +90,15 @@ def countdown(n):
 # Return the total. Do not include the negative number.
 # Example: [4, 5, -1, 10] should return 9.
 def total_until_negative(nums):
-    pass
-
+    n=0
+    a=0
+    b=0
+    while(n==0):
+        if(nums[a]<0):
+            n=1
+        else:
+            b+=nums[a]
+    return b
 
 # Exercise 2.3
 # Conceptual question: The loop in countdown would run forever if you forgot
@@ -109,14 +116,18 @@ def total_until_negative(nums):
 # list of the even numbers from 0 up to n (inclusive if n is even).
 # Use range() with a step. Example: even_numbers(6) returns [0, 2, 4, 6].
 def even_numbers(n):
-    pass
+    a=0
+    while(a<=n):
+        return a 
+        a+=2
+
 
 
 # Exercise 3.2
 # Write a function called print_multiples_of_three that prints every multiple
 # of 3 from 3 through 30, one per line. Use range(start, stop, step).
 def print_multiples_of_three():
-    pass
+    
 
 
 # Exercise 3.3
