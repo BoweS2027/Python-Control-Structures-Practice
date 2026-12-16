@@ -63,9 +63,9 @@ def describe_number(n):
     if n == 0:
         return "zero"
     elif n > 0:
-        "positive"
+        return "positive"
     else:
-        "negative"
+        return "negative"
 
 
 # =====================================================================
@@ -77,11 +77,11 @@ def describe_number(n):
 # the numbers from n down to 1, one per line, then prints "Liftoff!".
 # Use a while loop and make sure you update your counter so the loop ends.
 def countdown(n):
-    while n >= 0:
-        if n =! 0:
+    while(n>0):
+        if(n!=0):
             print(n)
-        else:
-            print("Liftoff")
+            n-=1
+    print("Liftoff")
 
 
 # Exercise 2.2
@@ -98,6 +98,7 @@ def total_until_negative(nums):
             n=1
         else:
             b+=nums[a]
+            a+=1
     return b
 
 # Exercise 2.3
@@ -117,9 +118,12 @@ def total_until_negative(nums):
 # Use range() with a step. Example: even_numbers(6) returns [0, 2, 4, 6].
 def even_numbers(n):
     a=0
+    b=[]
+    
     while(a<=n):
-        return a 
+        b.append(a) 
         a+=2
+    return b
 
 
 
@@ -127,7 +131,8 @@ def even_numbers(n):
 # Write a function called print_multiples_of_three that prints every multiple
 # of 3 from 3 through 30, one per line. Use range(start, stop, step).
 def print_multiples_of_three():
-    
+    for i in range (3,30,3):
+        print(i)
 
 
 # Exercise 3.3
@@ -139,7 +144,11 @@ def print_multiples_of_three():
 # Use enumerate(). Remember that enumerate() starts counting at 0,
 # so you will need to add 1 to the index.
 def print_numbered_list(items):
-    pass
+    i=0
+    while(i<len(items)):
+        print(f"{i+1}. {items[i]}")
+        i+=1
+
 
 
 # Exercise 3.4
@@ -149,7 +158,7 @@ def print_numbered_list(items):
 # Example: {"Ana": 95, "Ben": 82} prints both lines and returns "Ana".
 # Use .items() to get both the key and the value.
 def highest_scorer(scores):
-    pass
+    print(scores.items())
 
 
 # Exercise 3.5
@@ -157,7 +166,7 @@ def highest_scorer(scores):
 #     d = {"red": 1, "blue": 2}
 #     for k in d:
 #         print(k)
-# Your answer:
+# Your answer: it prints red than blue because to get the numbers you need to call d[item]
 
 
 # =====================================================================
@@ -169,7 +178,18 @@ def highest_scorer(scores):
 # and returns the index of the first negative number. If there is no negative
 # number, return -1. Use return inside the loop.
 def index_of_first_negative(nums):
-    pass
+    i=0
+    a=0
+    while(i==0):
+        if(a<len(nums)):
+            if (nums[a]<0):
+                return a
+                    
+        else:
+            return -1
+
+
+
 
 
 # Exercise 4.2
@@ -177,7 +197,27 @@ def index_of_first_negative(nums):
 # each character that is NOT a vowel (a, e, i, o, u), one per line.
 # Use continue to skip the vowels.
 def print_without_vowels(word):
-    pass
+    i=0
+    while(i<len(word)):
+        if(word[i]=="a"):
+            i=i
+
+        elif(word[i]=="e"):
+            i=i
+
+        elif(word[i]=="i"):
+            i=i
+
+        elif(word[i]=="o"):
+            i=i
+
+        elif(word[i]=="u"):
+            i=i
+
+        else:
+            print(word[i])
+        i+=1
+
 
 
 # Exercise 4.3
@@ -187,14 +227,25 @@ def print_without_vowels(word):
 # Hint: this needs a nested for loop. Use return as soon as you find a pair.
 # Example: has_pair_with_sum([2, 7, 11], 9) returns True (2 + 7 = 9).
 def has_pair_with_sum(nums, target):
-    pass
+    i=0
+    a=0
+    while(i<len(nums)):
+        while(a<len(nums)):
+            if(a==i):
+                a+=1
+            else:
+                if(nums[i]+nums[a]==target):
+                    return True
+    return False
+
+
 
 
 # Exercise 4.4
 # Conceptual question: In the nested loop from Exercise 4.3, if you used break
 # instead of return when you found a pair, what would happen? Would the
 # function still return the right answer? Write your answer below.
-# Your answer:
+# Your answer: if you just switched it to break it would return false but maybe there is another way to do it
 
 
 # =====================================================================
@@ -208,6 +259,7 @@ def bugged_countdown():
     n = 5
     while n > 0:
         print(n)
+        n-=1
 
 
 # Exercise 5.2
@@ -215,7 +267,7 @@ def bugged_countdown():
 # Fix it so it works.
 def bugged_prices():
     prices = {"apple": 1.20, "pear": 0.80}
-    for fruit, price in prices:
+    for fruit, price in prices.items():
         print(fruit, price)
 
 
@@ -232,7 +284,19 @@ def bugged_prices():
 #   - otherwise prints the number itself
 # Hint: check the FizzBuzz case first. Think about why the order matters.
 def fizzbuzz(n):
-    pass
+    i=0
+    while(i<=n):
+        print(i)
+        i+=1
+    if(n%3==0):
+        if(n%5==0):
+            print("FizzBuzz")
+        else:
+            print("Fizz")
+    elif(n%5==0):
+        print("Buzz")
+    else:
+        print(n)
 
 
 # =====================================================================
@@ -241,19 +305,19 @@ def fizzbuzz(n):
 # =====================================================================
 
 if __name__ == "__main__":
-    # print(grade_letter(85))            # Expected: B
-    # print(is_empty([]))                # Expected: True
-    # print(describe_number(-4))         # Expected: negative
-    # countdown(3)                       # Expected: 3, 2, 1, Liftoff!
-    # print(total_until_negative([4, 5, -1, 10]))   # Expected: 9
-    # print(even_numbers(6))             # Expected: [0, 2, 4, 6]
-    # print_multiples_of_three()         # Expected: 3, 6, 9, ... 30
-    # print_numbered_list(["apple", "pear"])
-    # print(highest_scorer({"Ana": 95, "Ben": 82}))   # Expected: Ana
-    # print(index_of_first_negative([3, 8, -2, 5]))   # Expected: 2
-    # print_without_vowels("python")
-    # print(has_pair_with_sum([2, 7, 11], 9))         # Expected: True
-    # bugged_countdown()
-    # bugged_prices()
-    # fizzbuzz(15)
-    pass
+     print(grade_letter(85))            # Expected: B
+     print(is_empty([]))                # Expected: True
+     print(describe_number(-4))         # Expected: negative
+     countdown(3)                       # Expected: 3, 2, 1, Liftoff!
+     print(total_until_negative([4, 5, -1, 10]))   # Expected: 9
+     print(even_numbers(6))             # Expected: [0, 2, 4, 6]
+     print_multiples_of_three()         # Expected: 3, 6, 9, ... 30
+     print_numbered_list(["apple", "pear"])
+     print(highest_scorer({"Ana": 95, "Ben": 82}))   # Expected: Ana
+     print(index_of_first_negative([3, 8, -2, 5]))   # Expected: 2
+     print_without_vowels("python")
+     print(has_pair_with_sum([2, 7, 11], 9))         # Expected: True
+     bugged_countdown()
+     bugged_prices()
+     fizzbuzz(15)
+
